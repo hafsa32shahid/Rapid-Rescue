@@ -1,0 +1,15 @@
+﻿@model rapid_rescue_web.Models.Driver
+@{
+    ViewData["Title"] = "Delete Driver";
+}
+<h2>Delete Driver</h2>
+
+<div>
+    <p>Are you sure you want to delete driver <strong>@Model.FullName</strong>?</p>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a class="btn btn-secondary" href="@Url.Action("Index")">Cancel</a>
+    </form>
+</div>

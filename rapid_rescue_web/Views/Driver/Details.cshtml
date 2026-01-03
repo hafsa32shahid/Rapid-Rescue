@@ -1,0 +1,32 @@
+﻿@model rapid_rescue_web.Models.Driver
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Driver Details";
+}
+<div class="container-fluid">
+    <h2>Driver Details</h2>
+
+    <div class="card" style="width:400px;padding:15px">
+        <div>
+            @if (!string.IsNullOrEmpty(Model.PhotoPath))
+            {
+                <img src="@Model.PhotoPath" style="width:150px;height:150px;object-fit:cover;border-radius:6px" />
+            }
+            else
+            {
+                <div style="width:150px;height:150px;background:#eee;display:flex;align-items:center;justify-content:center">No Photo</div>
+            }
+        </div>
+        <div style="margin-top:10px">
+            <strong>Name:</strong> @Model.FullName<br />
+            <strong>License:</strong> @Model.LicenseNumber<br />
+            <strong>Contact:</strong> @Model.ContactNumber<br />
+        </div>
+        <div style="margin-top:10px">
+            <a class="btn btn-warning" href="@Url.Action("Edit", new { id = Model.Id })">Edit</a>
+            <a class="btn btn-secondary" href="@Url.Action("Index")">Back</a>
+        </div>
+    </div>
+
+</div>
+

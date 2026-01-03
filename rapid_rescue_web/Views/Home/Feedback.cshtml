@@ -1,0 +1,24 @@
+﻿@model Rescue.Models.FeedbackView
+
+<h2>Submit Feedback</h2>
+
+<form asp-action="Feedback" asp-controller="Home" method="post">
+    <div class="form-group">
+        <label asp-for="UserName">Your Name</label>
+        <input asp-for="UserName" class="form-control" />
+        <span asp-validation-for="UserName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Message">Message</label>
+        <textarea asp-for="Message" class="form-control"></textarea>
+        <span asp-validation-for="Message" class="text-danger"></span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

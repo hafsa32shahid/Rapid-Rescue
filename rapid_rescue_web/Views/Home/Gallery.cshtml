@@ -1,0 +1,250 @@
+﻿@{
+    ViewData["Title"] = "Gallery";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<h2 class="mb-4 text-center">Image Gallery</h2>
+
+<div class="container">
+    <div class="row g-3">
+
+        <!-- Images 1-12 -->
+        @* Image 1 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/Techniq_International_Ambulances_Type1.png")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Techniq Ambulance Type 1"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Techniq Ambulance Type 1"
+                     data-img="@Url.Content("~/assets/image/Techniq_International_Ambulances_Type1.png")">
+                <div class="card-body text-center">
+                    <p class="card-text">Techniq Ambulance Type 1</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 2 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/C-Type-Ambulance.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="C Type Ambulance"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="C Type Ambulance"
+                     data-img="@Url.Content("~/assets/image/C-Type-Ambulance.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">C Type Ambulance</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 3 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/waterambulance.jpeg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Water Ambulance"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Water Ambulance"
+                     data-img="@Url.Content("~/assets/image/waterambulance.jpeg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Water Ambulance</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 4 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/waterboatambulance.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Water Boat Ambulance"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Water Boat Ambulance"
+                     data-img="@Url.Content("~/assets/image/waterboatambulance.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Water Boat Ambulance</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 5 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/areoplaneamb.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Aeroplane Ambulance"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Aeroplane Ambulance"
+                     data-img="@Url.Content("~/assets/image/areoplaneamb.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Aeroplane Ambulance</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 6 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/yellowamb.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Safety Aero Ambulance"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Safety Aero Ambulance"
+                     data-img="@Url.Content("~/assets/image/yellowamb.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Safety Aero Ambulance</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 7 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/emgamb.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Emergency Ambulance"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Emergency Ambulance"
+                     data-img="@Url.Content("~/assets/image/emgamb.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Emergency Ambulance</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 8 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/patientimg.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Patient Transport"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Patient Transport"
+                     data-img="@Url.Content("~/assets/image/patientimg.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Patient Transport</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 9 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/openamb.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Open Ambulance"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Open Ambulance"
+                     data-img="@Url.Content("~/assets/image/openamb.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Open Ambulance</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 10 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/emgpatamb.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Emergency Patient Ambulance"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Emergency Patient Ambulance"
+                     data-img="@Url.Content("~/assets/image/emgpatamb.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Emergency Patient Ambulance</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 11 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/safetyareoamb.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Ambulance 11"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Ambulance 11"
+                     data-img="@Url.Content("~/assets/image/safetyareoamb.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Ambulance 11</p>
+                </div>
+            </div>
+        </div>
+
+        @* Image 12 *@
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="card shadow-sm">
+                <img src="@Url.Content("~/assets/image/ambteam.jpg")"
+                     class="card-img-top img-thumbnail gallery-img"
+                     alt="Ambulance 12"
+                     style="cursor:pointer;"
+                     data-bs-toggle="modal"
+                     data-bs-target="#imageModal"
+                     data-title="Ambulance 12"
+                     data-img="@Url.Content("~/assets/image/ambteam.jpg")">
+                <div class="card-body text-center">
+                    <p class="card-text">Ambulance 12</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalLabel"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="" id="modalImage" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const imageModal = document.getElementById('imageModal');
+    imageModal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        const imgSrc = button.getAttribute('data-img');
+        const imgTitle = button.getAttribute('data-title');
+
+        const modalImg = imageModal.querySelector('#modalImage');
+        const modalTitle = imageModal.querySelector('.modal-title');
+
+        modalImg.src = imgSrc;
+        modalTitle.textContent = imgTitle;
+    });
+</script>

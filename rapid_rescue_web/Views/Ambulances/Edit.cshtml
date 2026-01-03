@@ -1,0 +1,32 @@
+﻿@model Crudwork.Models.Ambulance
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Edit Ambulance";
+}
+
+
+<div class="conatiner-fluid">
+    <h2>Edit Ambulance</h2>
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+        <div class="mb-3"><label asp-for="AmbulanceNumber"></label><input asp-for="AmbulanceNumber" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="ModelName"></label><input asp-for="ModelName" class="form-control" /></div>
+        <div class="mb-3">
+            <label asp-for="Status"></label>
+            <select asp-for="Status" class="form-control"><option>Available</option><option>InService</option><option>Maintenance</option></select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PhotoFile">Change Photo</label><input asp-for="PhotoFile" type="file" class="form-control" />
+            @if (!string.IsNullOrEmpty(Model.PhotoPath))
+            {
+                <div class="mt-2"><img src="@Model.PhotoPath" style="width:150px;height:90px;object-fit:cover" /></div>
+            }
+        </div>
+        <div class="mb-3"><label asp-for="EquipmentLevel"></label><input asp-for="EquipmentLevel" class="form-control" /></div>
+        <div class="mb-3"><label asp-for="CurrentStatusNote"></label><textarea asp-for="CurrentStatusNote" class="form-control"></textarea></div>
+
+        <button class="btn btn-primary" type="submit">Update</button>
+        <a class="btn btn-secondary" href="@Url.Action("Index", "Ambulances")">Back</a>
+    </form>
+
+</div>

@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Crudwork.Models.Ambulance>
+@{
+
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Ambulances (Admin)";
+}
+<div class="container-fluid">
+    <h2>Ambulances</h2>
+    <p><a class="btn btn-success" href="@Url.Action("Create", "Ambulances")">Add Ambulance</a></p>
+
+    <table class="table table-bordered">
+        <thead><tr><th>#</th><th>Number</th><th>Model</th><th>Status</th><th>Photo</th><th>Actions</th></tr></thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.Id</td>
+                    <td>@a.AmbulanceNumber</td>
+                    <td>@a.ModelName</td>
+                    <td>@a.Status</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(a.PhotoPath))
+                        {
+                            <img src="@a.PhotoPath" style="width:120px;height:70px;object-fit:cover" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">No image</span>
+                        }
+                    </td>
+                    <td>
+                        <a class="btn btn-sm btn-info" href="@Url.Action("Details", "Ambulances", new { id = a.Id })">Details</a>
+                        <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", "Ambulances", new { id = a.Id })">Edit</a>
+                        <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", "Ambulances", new { id = a.Id })">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

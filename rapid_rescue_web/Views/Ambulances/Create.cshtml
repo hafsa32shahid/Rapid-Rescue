@@ -1,0 +1,45 @@
+﻿@model Crudwork.Models.Ambulance
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Add Ambulance";
+}
+
+
+<div class="container-fluid">
+    <h2>Add Ambulance</h2>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label asp-for="AmbulanceNumber"></label>
+            <input asp-for="AmbulanceNumber" class="form-control" />
+            <span asp-validation-for="AmbulanceNumber" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ModelName"></label>
+            <input asp-for="ModelName" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Status"></label>
+            <select asp-for="Status" class="form-control">
+                <option>Available</option>
+                <option>InService</option>
+                <option>Maintenance</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PhotoFile">Photo</label>
+            <input asp-for="PhotoFile" type="file" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="EquipmentLevel"></label>
+            <input asp-for="EquipmentLevel" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="CurrentStatusNote"></label>
+            <textarea asp-for="CurrentStatusNote" class="form-control"></textarea>
+        </div>
+
+        <button class="btn btn-success" type="submit">Save</button>
+        <a class="btn btn-secondary" href="@Url.Action("Index", "Ambulances")">Back</a>
+    </form>
+
+</div>

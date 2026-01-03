@@ -1,0 +1,14 @@
+﻿@model Crudwork.Models.Ambulance
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Delete Ambulance";
+}
+<div class="container-fluid">
+    <h2>Delete Ambulance</h2>
+    <p>Confirm delete <strong>@Model.AmbulanceNumber</strong> ?</p>
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a class="btn btn-secondary" href="@Url.Action("Index", "Ambulances")">Cancel</a>
+    </form>
+</div>

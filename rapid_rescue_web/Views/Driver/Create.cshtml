@@ -1,0 +1,35 @@
+﻿@model rapid_rescue_web.Models.Driver
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Add Driver";
+}
+
+<div class="container-fluid">
+    <h2>Add Driver</h2>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label"></label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="LicenseNumber" class="form-label"></label>
+            <input asp-for="LicenseNumber" class="form-control" />
+            <span asp-validation-for="LicenseNumber" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ContactNumber" class="form-label"></label>
+            <input asp-for="ContactNumber" class="form-control" />
+            <span asp-validation-for="ContactNumber" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Driver Photo</label>
+            <input type="file" name="Photo" class="form-control" />
+        </div>
+
+
+        <button class="btn btn-success" type="submit">Save</button>
+        <a class="btn btn-secondary" href="@Url.Action("Index")">Back</a>
+    </form>
+
+</div>

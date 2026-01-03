@@ -1,0 +1,61 @@
+﻿@model IEnumerable<rapid_rescue_web.Models.Driver>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Drivers";
+}
+
+
+<div class="Container-fluid ">
+    <h2>Drivers</h2>
+    <p>
+        <a class="btn btn-primary" href="@Url.Action("Create")">Add Driver</a>
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>License</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td>@d.Id</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(d.PhotoPath))
+                            {
+                                <img src="@d.PhotoPath" style="width:70px;height:70px;object-fit:cover;border-radius:5px" />
+                            }
+                            else
+                            {
+                                <span class="text-muted">No photo</span>
+                            }
+                        </td>
+                        <td>@d.FullName</td>
+                        <td>@d.LicenseNumber</td>
+                        <td>@d.ContactNumber</td>
+                        <td>
+                            <a class="btn btn-sm btn-info" href="@Url.Action("Details", new { id = d.Id })">Details</a>
+                            <a class="btn btn-sm btn-warning" href="@Url.Action("Edit", new { id = d.Id })">Edit</a>
+                            <a class="btn btn-sm btn-danger" href="@Url.Action("Delete", new { id = d.Id })">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">No drivers found.</p>
+    }
+
+</div>

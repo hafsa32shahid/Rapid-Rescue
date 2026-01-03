@@ -1,0 +1,43 @@
+﻿@model IEnumerable<rapid_rescue_web.Models.AmbulanceRequest>
+
+    @{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    }
+
+    <div class="container-fluid">
+
+    <h2 class="mb-4">Pending Ambulance Requests</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Request ID</th>
+                    <th scope="col">Hospital Name</th>
+                    <th scope="col">Pickup Address</th>
+                    <th scope="col">Request Type</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var req in Model)
+                {
+                    <tr>
+                        <td>@req.RequestId</td>
+                        <td>@req.HospitalName</td>
+                        <td>@req.PickupAddress</td>
+                        <td>@req.RequestType</td>
+                        <td>
+                            <a class="btn btn-primary btn-sm"
+                               asp-action="AssignAmbulanceDriver"
+                               asp-route-id="@req.RequestId">
+                                Assign
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    </div>

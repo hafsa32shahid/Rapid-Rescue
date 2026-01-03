@@ -1,0 +1,103 @@
+﻿@model RapidRescue.Models.Contact
+
+<!-- header section end-->
+<div class="row g-0">
+    <div class="col-12">
+        <img src="~/assets/image/contactbanner.jpg"
+             class="img-fluid w-100"
+             style="height: 600px; object-fit: cover;"
+             alt="Contact Us Banner">
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+
+<!-- Contact us start-->
+<section class="section-gap">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-lg-4 col-md-6">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <div class="contact-info-text">
+                            <h2>Address</h2>
+                            <span>1215 Lorem Ipsum, Ch 176080</span><br>
+                            <span>Jaipur, INDIA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <div class="contact-info-text">
+                            <h2>E-mail</h2>
+                            <span>info@LoremIpsum.com</span><br>
+                            <span>yourmail@gmail.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <div class="contact-info-text">
+                            <h2>Office Time</h2>
+                            <span>24 x 7 available</span><br>
+                            <span>+9876543210</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row pt-5">
+            <div class="col-lg-8">
+                <div class="contact-page-form">
+                    <h2>Get in Touch</h2>
+
+                    <form asp-action="Contact_Add" asp-controller="Contact" method="post">
+                        <div class="row">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <div class="single-input-field">
+                                    <input asp-for="Name" placeholder="Your Name" class="border-0" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <div class="single-input-field">
+                                    <input asp-for="Email" placeholder="E-mail" required class="border-0" />
+                                    <span asp-validation-for="Email" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-12 message-input">
+                                <div class="single-input-field">
+                                    <textarea asp-for="Message" placeholder="Write Your Message" class="border-0"></textarea>
+                                    <span asp-validation-for="Message" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="pt-5">
+                                <button type="submit" class="text-white main-btn">Send Message</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-4 pt-lg-0 pt-4">
+                <div class="contact-page-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d4429.569017876711!2d75.80604453704422!3d26.908045342942227!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sin!4v1741778448107!5m2!1sen!2sin"
+                            width="100%" height="430"
+                            style="border:0; border-radius: 10px; box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;"
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Contact us end-->

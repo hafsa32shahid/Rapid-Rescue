@@ -1,0 +1,47 @@
+﻿@model rapid_rescue_web.Models.PatientInfo
+@{
+    ViewData["Title"] = "Patient Information";
+}
+
+<div class="container">
+    <h2>Patient Information</h2>
+
+    @* Display validation errors *@
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <form asp-action="CreatePatientInfo" asp-controller="User" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label asp-for="Address"></label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Phone"></label>
+            <input asp-for="Phone" class="form-control" />
+            <span asp-validation-for="Phone" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Age"></label>
+            <input asp-for="Age" class="form-control" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="MedicalCondition"></label>
+            <textarea asp-for="MedicalCondition" class="form-control"></textarea>
+            <span asp-validation-for="MedicalCondition" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Allergies"></label>
+            <textarea asp-for="Allergies" class="form-control"></textarea>
+            <span asp-validation-for="Allergies" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-2">Submit</button>
+    </form>
+</div>

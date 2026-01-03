@@ -1,0 +1,22 @@
+{
+  "version": "3.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "bootstrap@5.3.7",
+      "destination": "wwwroot/bootstrap/"
+    },
+    {
+      "library": "jquery@3.7.1",
+      "destination": "wwwroot/jquery/"
+    },
+    {
+      "library": "slick-carousel@1.8.1",
+      "destination": "wwwroot/slick-carousel/"
+    },
+    {
+      "library": "font-awesome@7.0.0",
+      "destination": "wwwroot/font-awesome/"
+    }
+  ]
+}

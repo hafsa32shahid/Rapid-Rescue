@@ -1,0 +1,63 @@
+﻿@model rapid_rescue_web.Models.Driver
+@{
+    ViewData["Title"] = "Driver Profile";
+}
+
+<div class="container py-5">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <div class="card shadow-lg border-0 rounded-4 mx-auto" style="max-width: 650px;">
+        <div class="card-body text-center p-5">
+                <h2 class="text-primary fw-bold mb-3">@Model.FullName</h2>
+                <p class="text-muted mb-1"><i class="bi bi-telephone"></i> @Model.ContactNumber</p>
+                <p class="text-muted mb-1"><i class="bi bi-file-earmark-text"></i> License: @Model.LicenseNumber</p>
+
+                @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                {
+                    <img src="@Model.PhotoPath" class="rounded-circle mt-3 mb-3" style="width:150px; height:150px;" />
+                }
+
+                <hr class="my-4">
+
+                <div class="row g-3">
+                    <div class="col-6">
+                    <a asp-action="EditProfile" asp-controller="User" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-pencil"></i> Edit Profile
+                        </a>
+                    </div>
+
+                <div class="col-6">
+                    <a asp-action="Edit" asp-controller="DriverProfile" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-pencil"></i> Edit Driver Data
+                    </a>
+                </div>
+
+                <div class="col-6 col-md-4">
+                    <a asp-action="ChangePassword" asp-controller="User" class="btn btn-outline-warning w-100">
+                        <i class="bi bi-key"></i> Change Password
+                    </a>
+                </div>
+                    <div class="col-6">
+                        <a asp-controller="DriverProfile" asp-action="MyRequest" class="btn btn-outline-info w-100">
+                            <i class="bi bi-eye"></i> View Requests
+                        </a>
+                    </div>
+                    <div class="col-6">
+                        <a asp-controller="User" asp-action="Logout" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </a>
+                    </div>
+
+                <div class="col-6">
+                    <a asp-action="DeleteProfile" asp-controller="User" onclick="return confirm('Are you sure you want to delete the profile?');" class="btn btn-outline-danger w-100">
+                        <i class="bi bi-box-arrow-right"></i> Delete
+                    </a>
+                </div>
+                </div>
+         
+        </div>
+    </div>
+</div>

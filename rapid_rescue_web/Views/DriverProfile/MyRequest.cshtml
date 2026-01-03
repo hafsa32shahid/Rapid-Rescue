@@ -1,0 +1,93 @@
+﻿@model IEnumerable<rapid_rescue_web.Models.AmbulanceRequest>
+
+@{
+    ViewData["Title"] = "My Assigned Requests";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">My Assigned Ambulance Requests</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No assigned requests currently.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Hospital Name</th>
+                        <th>Pickup Address</th>
+                        <th>Request Type</th>
+                        <th>Status</th>
+                        <th>Map</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.RequestId</td>
+                            <td>@request.HospitalName</td>
+                            <td>@request.PickupAddress</td>
+                            <td>@request.RequestType</td>
+                            <td>@request.Status</td>
+                            <td>
+                                @if (request.CurrentLatitude.HasValue && request.CurrentLongitude.HasValue)
+                                {
+                                    <div id="map-@request.RequestId" style="height:200px;width:250px;"></div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Not tracked yet</span>
+                                }
+                            </td>
+                            <td>
+                             <form action="/" method="post">
+                                    @if (request.Status != "Completed")
+                                    {
+                                        <a asp-action="" class="btn btn-success" onclick="completeRequest(@request.RequestId)">Complete</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-success">Completed</span>
+                                    }
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+<script>
+    function completeRequest(requestId) {
+        if (!confirm("Are you sure you want to mark this request as completed?")) return;
+
+        fetch('/Admin/CompleteRequest', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() // if using AntiForgeryToken
+            },
+            body: JSON.stringify({ requestId: requestId })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert("Request marked as completed!");
+                location.reload(); // reload page to refresh status
+            } else {
+                alert("Failed to complete the request.");
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Error completing request.");
+        });
+    }
+</script>

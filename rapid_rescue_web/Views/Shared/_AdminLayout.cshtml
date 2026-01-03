@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/bootstrap/css/bootstrap.min.css" />
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="~/font-awesome/css/all.css" />
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            min-width: 250px;
+            max-width: 250px;
+            background-color: #343a40;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+            .sidebar .nav-link {
+                color: #fff;
+            }
+
+                .sidebar .nav-link.active {
+                    background-color: #495057;
+                }
+
+        /* Content */
+        .content {
+            flex-grow: 1;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        /* Top Navbar inside content */
+        .top-navbar {
+            height: 60px;
+            background-color: #fff;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <nav class="sidebar d-flex flex-column p-3">
+        <a href="#" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+            <i class="fas fa-ambulance fa-lg me-2"></i>
+            <span class="fs-4">Admin Panel</span>
+        </a>
+        <hr>
+        <ul class="nav nav-pills flex-column mb-auto">
+            <li class="nav-item">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                </a>
+            </li>
+            <li>
+                <a asp-action="List_Users" asp-controller="Admin" class="nav-link">
+                    <i class="fas fa-users me-2"></i> Users
+                </a>
+            </li>
+            <li>
+                <a asp-action="Index" asp-controller="Ambulances" class="nav-link">
+                    <i class="fas fa-ambulance me-2"></i> Ambulances
+                </a>
+            </li>
+            <li>
+                <a asp-action="Index" asp-controller="Driver" class="nav-link">
+                    <i class="fas fa-ambulance me-2"></i> Drivers
+                </a>
+            </li>
+
+             <li>
+                <a asp-action="PendingRequest" asp-controller="Admin" class="nav-link">
+                    <i class="fas fa-ambulance me-2"></i> Ambulance Requests 
+                </a>
+            </li>
+        </ul>
+        <hr>
+        <div class="dropdown">
+            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser" data-bs-toggle="dropdown">
+                <img src="images/profile.png" alt="profile" class="rounded-circle me-2">
+                <strong>Admin</strong>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+                <li><a class="dropdown-item" href="#">Profile</a></li>
+                <li><a class="dropdown-item" href="#">Settings</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#">Sign out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="content">
+        <!-- Top Navbar -->
+        <div class="top-navbar">
+            <h5>Dashboard</h5>
+            <form class="d-flex" role="search">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-primary" type="submit">Search</button>
+            </form>
+        </div>
+
+        <!-- Main Content -->
+        <div>
+           @RenderBody();
+        </div>
+    </div>
+    <!-- jQuery -->
+    <script src="~/jquery/jquery.js"></script>
+
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="~/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/font-awesome/js/all.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+﻿@model IEnumerable<rapid_rescue_web.Models.AmbulanceRequest>
+
+@{
+    ViewData["Title"] = "My Ambulance Requests";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">My Ambulance Requests</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">You have not submitted any ambulance requests yet.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Hospital Name</th>
+                        <th>Pickup Address</th>
+                        <th>Request Type</th>
+                        <th>Request Date</th>
+                        <th>Status</th>
+                        <th>Track Ambulance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.RequestId</td>
+                            <td>@request.HospitalName</td>
+                            <td>@request.PickupAddress</td>
+                            <td>@request.RequestType</td>
+                            <td>@request.RequestDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                @if (request.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">@request.Status</span>
+                                }
+                                else if (request.Status == "Assigned")
+                                {
+                                    <span class="badge bg-info text-dark">@request.Status</span>
+                                }
+                                else if (request.Status == "Completed")
+                                {
+                                    <span class="badge bg-success">@request.Status</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@request.Status</span>
+                                }
+                            </td>
+                            <td>
+                            <td>
+                                @if (request.CurrentLatitude.HasValue && request.CurrentLongitude.HasValue)
+                                {
+                                    <div id="map-@request.RequestId" style="height: 300px;"></div>
+                                    <script>
+                                        function initMap@request.RequestId() {
+                                            var ambulanceLocation = { lat: @request.CurrentLatitude.Value, lng: @request.CurrentLongitude.Value };
+                                            var map = new google.maps.Map(document.getElementById('map-@request.RequestId'), { zoom: 15, center: ambulanceLocation });
+                                            var marker = new google.maps.Marker({ position: ambulanceLocation, map: map });
+
+                                            // Periodically refresh location
+                                            setInterval(async () => {
+                                                const res = await fetch('/AmbulanceRequest/GetLocation/@request.RequestId');
+                                                const data = await res.json();
+                                                marker.setPosition({ lat: data.latitude, lng: data.longitude });
+                                            }, 5000); // every 5 seconds
+                                        }
+
+                                        // Initialize map for this request
+                                        initMap@request.RequestId();
+                                    </script>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Not Assigned</span>
+                                }
+                            </td>
+
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

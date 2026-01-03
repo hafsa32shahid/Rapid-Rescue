@@ -1,0 +1,105 @@
+﻿@model IEnumerable<rapid_rescue_web.Models.AmbulanceRequest>
+
+@{
+    ViewData["Title"] = "My Assigned Requests";
+}
+
+<div class="container mt-4">
+    <h2>My Assigned Ambulance Requests</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">No assigned requests.</div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Hospital</th>
+                        <th>Pickup Address</th>
+                        <th>Status</th>
+                        <th>Map</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.RequestId</td>
+                            <td>@request.HospitalName</td>
+                            <td>@request.PickupAddress</td>
+                            <td>@request.Status</td>
+                            <td>
+                                @if (request.CurrentLatitude.HasValue && request.CurrentLongitude.HasValue)
+                                {
+                                    <div id="map-@request.RequestId" style="height: 300px;"></div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">Location not updated</span>
+                                }
+                            </td>
+                            <td>
+                                @if (request.Status != "Completed")
+                                {
+                                    <button class="btn btn-success" onclick="completeRequest(@request.RequestId)">Complete</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+     @foreach (var request in Model)
+    {
+            if (request.CurrentLatitude.HasValue && request.CurrentLongitude.HasValue)
+            {
+                    <text>
+                        (function() {
+                            var requestId = @request.RequestId; // Razor will replace the ID
+                            var map = L.map('map-' + requestId).setView([@request.CurrentLatitude, @request.CurrentLongitude], 15);
+                            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                attribution: '&copy; OpenStreetMap contributors'
+                            }).addTo(map);
+
+                            var marker = L.marker([@request.CurrentLatitude, @request.CurrentLongitude]).addTo(map);
+
+                            setInterval(async () => {
+                                const res = await fetch('/AmbulanceRequest/GetLocation?requestId=' + requestId);
+                                if(res.ok){
+                                    const data = await res.json();
+                                    if(data.latitude && data.longitude){
+                                        marker.setLatLng([data.latitude, data.longitude]);
+                                        map.setView([data.latitude, data.longitude]);
+                                    }
+                                }
+                            }, 5000);
+                        })();
+                    </text>
+            }
+    }
+
+<script>
+    function completeRequest(requestId){
+        if(confirm("Mark this request as completed?")){
+            fetch('/AmbulanceRequest/CompleteRequest', {
+                method: 'POST',
+                headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({ requestId })
+            }).then(res => {
+                if(res.ok) location.reload();
+            });
+        }
+    }
+</script>

@@ -1,0 +1,96 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<section class="dashboard-section container-fluid px-4 py-5">
+
+    <div class="mb-4">
+        <h2>Good Morning, <span class="text-primary">John Doe</span></h2>
+        <p class="text-muted">Have a nice day at work</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-6 col-md-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h6>Total Users</h6>
+                    <h3>150</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h6>Total Patients</h6>
+                    <h3>75</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h6>Total Drivers</h6>
+                    <h3>20</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h6>Total EMTs</h6>
+                    <h3>15</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <h6>Total Requests</h6>
+                    <h3>50</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-secondary text-white">
+                    Recent Requests
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Driver</th>
+                                <th>Patient Location</th>
+                                <th>Requested At</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Michael Smith</td>
+                                <td>Lat: 40.7128, Long: -74.0060</td>
+                                <td>14 Aug 2025 09:30</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Sarah Johnson</td>
+                                <td>Lat: 34.0522, Long: -118.2437</td>
+                                <td>14 Aug 2025 10:00</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>David Lee</td>
+                                <td>Lat: 51.5074, Long: -0.1278</td>
+                                <td>14 Aug 2025 10:30</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

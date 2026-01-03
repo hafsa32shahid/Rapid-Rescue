@@ -1,0 +1,77 @@
+﻿@model UserProfileViewModel;
+@{
+    ViewData["Title"] = "User Profile";
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg border-0 rounded-4 mx-auto" style="max-width: 750px;">
+        <div class="card-body text-center p-5">
+
+            <h2 class="text-primary fw-bold mb-1">@Model.UserName</h2>
+            <p class="text-muted mb-1"><i class="bi bi-envelope"></i> @Model.Email</p>
+            <span class="badge bg-success fs-6 px-3 py-2">@Model.Role</span>
+
+            <hr class="my-4">
+
+            @if (Model.PatientInfo != null)
+            {
+                <h4 class="text-secondary mb-3">Patient Information</h4>
+                <div class="text-start mb-4">
+                    <p><strong>Age:</strong> @Model.PatientInfo.Age</p>
+                    <p><strong>Phone:</strong> @Model.PatientInfo.Phone</p>
+                    <p><strong>Address:</strong> @Model.PatientInfo.Address</p>
+                    <p><strong>Medical Condition:</strong> @Model.PatientInfo.MedicalCondition</p>
+                    <p><strong>Allergies:</strong> @Model.PatientInfo.Allergies</p>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    You haven't added your patient information yet.
+                    <a asp-action="CreatePatientInfo" class="btn btn-sm btn-primary ms-2">Add Info</a>
+                </div>
+            }
+
+            <div class="row g-3 mt-4">
+                <div class="col-6 col-md-4">
+                    <a asp-action="EditProfile" asp-controller="User" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-pencil"></i> Edit Profile
+                    </a>
+                </div>
+                <div class="col-6 col-md-4">
+                    <a asp-action="ChangePassword" asp-controller="User" class="btn btn-outline-warning w-100">
+                        <i class="bi bi-key"></i> Change Password
+                    </a>
+                </div>
+                <div class="col-6 col-md-4">
+                    <a asp-action="MyRequest" asp-controller="AmbulanceRequest" class="btn btn-outline-info w-100">
+                        <i class="bi bi-list"></i> My Requests
+                    </a>
+                </div>
+                <div class="col-6 col-md-4">
+                    <a asp-action="RequestAmbulance" asp-controller="AmbulanceRequest" class="btn btn-outline-success w-100">
+                        <i class="bi bi-truck"></i> Request Ambulance
+                    </a>
+                </div>
+                <div class="col-6 col-md-4">
+                    <a asp-action="Logout" asp-controller="User" class="btn btn-outline-danger w-100">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+                <div class="col-6 col-md-4">
+                    <a asp-action="DeleteProfile" asp-controller="User" class="btn btn-outline-danger w-100">
+                        <i class="bi bi-box-arrow-right"></i> Delete
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

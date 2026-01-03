@@ -1,0 +1,18 @@
+﻿@model Crudwork.Models.Ambulance
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Ambulance Details";
+}
+<div class="container-fluid">
+    <h2>Ambulance Details</h2>
+
+    <div class="card p-3" style="max-width:800px">
+        @if (!string.IsNullOrEmpty(Model.PhotoPath))
+        {
+            <img src="@Model.PhotoPath" style="width:100%;object-fit:cover;max-height:350px" />
+        }
+        <div class="mt-3"><strong>Number:</strong> @Model.AmbulanceNumber<br /><strong>Model:</strong> @Model.ModelName<br /><strong>Status:</strong> @Model.Status<br /><strong>Equipment:</strong> @Model.EquipmentLevel</div>
+        <div class="mt-3"><a class="btn btn-warning" href="@Url.Action("Edit", "Ambulances", new { id = Model.Id })">Edit</a> <a class="btn btn-secondary" href="@Url.Action("Index", "Ambulances")">Back</a></div>
+    </div>
+
+</div>
